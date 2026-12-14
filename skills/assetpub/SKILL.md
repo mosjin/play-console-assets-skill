@@ -234,6 +234,34 @@ Store listing存成draft之后，Console里所有页面右上角的App切换器�
 通过之后，才会成为真正上线的版本，全局UI才会跟着换。不要因为顶部图标
 没变就怀疑上传失败。
 
+### 陷阱7（2026-12-14，血泪）：编辑器"Save as draft"只到草稿层，不进
+Publishing overview——改动可以卡在草稿里几个月不上线
+
+新版Console的商店素材改动有**三层状态**，少走完一层就永远不上线：
+
+1. **编辑器内 "Save as draft"**——只存编辑器本地草稿，**不会**出现在
+   Publishing overview 的 "Changes not yet submitted for review" 列表，
+   更不会送审。GoldenPen 的新 icon/截图/横图曾在这层卡了整整三个月，
+   线上一直挂旧 icon，所有人都以为"9月已经传过了"。
+2. **编辑器走完 Assets→Review 点 "Save"**——改动才进入 Publishing
+   overview 的待送审列表（出现 "Change app icon"、"Change Phone
+   screenshots" 等行）。
+3. **Publishing overview 点 "Submit N changes for review" 并在确认框
+   点 "Send changes for review"**——才真正送 Google 审核，状态变成
+   "Changes in review"。
+
+**完成判据**：不是编辑器里的 "Draft saved" 提示，而是 Publishing
+overview 里出现对应行并已 Submit。
+
+**线上真貌的唯一可靠来源是公开商店页**
+`play.google.com/store/apps/details?id=<包名>`：
+
+- Console 里商店列表的 "View" 页在草稿存在时显示的是**草稿内容**——
+  看着是新 icon，线上其实还是旧的（本次就是靠商店页才识破）。
+- Console 全局 UI（Dashboard/应用切换器/列表页缩略图）只显示上次
+  **过审**的版本（陷阱6的再次验证），送审中也不会变。
+- 审核通过后（通常7天内）刷公开商店页确认换新，才算真正闭环。
+
 ## 第四步：真机重新截图（如果UI也改版了）
 
 如果这次品牌改版伴随着UI大改版，商店截图也需要重新拍。
